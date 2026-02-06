@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>פתיחה בדפדפן חיצוני</title>
+<style>
+  body { font-family: Arial; text-align: center; padding: 40px; direction: rtl; }
+  .btn {
+    background: #007bff; color: white; padding: 15px 25px;
+    border-radius: 8px; text-decoration: none; display: inline-block;
+    margin-top: 20px; font-size: 20px;
+  }
+</style>
+
+<script>
+// הקישור שאתה רוצה לפתוח
+const target = "https://g.co/gemini/share/885f2fcfb54c";
+
+// זיהוי אם הדף נטען בתוך פייסבוק
+const isFacebook = navigator.userAgent.includes("FBAN") || navigator.userAgent.includes("FBAV");
+
+window.onload = function () {
+    if (isFacebook) {
+        // ניסיון לפתוח דפדפן חיצוני באנדרואיד
+        window.location.href = "intent://" + target.replace("https://", "") + "#Intent;scheme=https;package=com.android.chrome;end";
+        
+        // הצגת הודעה למקרה שזה לא עבד
+        document.getElementById("msg").style.display = "block";
+    } else {
+        // אם לא פייסבוק — פשוט מפנה לקישור
+        window.location.href = target;
+    }
+};
+</script>
+</head>
+
+<body>
+<h2 id="msg" style="display:none;">
+פייסבוק לא מצליחה לטעון את הדף.  
+לחץ על הכפתור כדי לפתוח אותו בדפדפן החיצוני.
+</h2>
+
+<a class="btn" href="https://g.co/gemini/share/885f2fcfb54c">פתח בדפדפן</a>
+
+</body>
+</html>
